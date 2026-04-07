@@ -4,9 +4,9 @@ const auth = require('../middleware/auth');
 
 const router = express.Router();
 
-router.post('/add', auth(['patient']), addRecord);
+router.post('/add', auth(['patient', 'doctor']), addRecord);
 router.get('/all', auth(['doctor', 'patient']), getAllRecords);
-router.get('/me', auth(['patient']), getMyRecords);
+router.get('/me', auth(['patient', 'doctor']), getMyRecords);
 router.get('/:id', auth(['doctor', 'patient']), getRecordById);
 router.patch('/:id/diagnosis', auth(['doctor']), addDiagnosis);
 router.post('/bulk', auth(['doctor']), bulkEntry);
